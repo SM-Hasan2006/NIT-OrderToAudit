@@ -1,0 +1,59 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --nx-bg: #F8F7FC;
+    --nx-surface: #FFFFFF;
+    --nx-surface-alt: #F1EEF9;
+    --nx-border: rgba(44, 23, 71, 0.12);
+    --nx-text: #1A1033;
+    --nx-text-muted: #5C4E7A;
+    --nx-primary: #D629AC;
+    --nx-primary-hover: #B81F93;
+    --nx-secondary: #6D54E8;
+    --nx-font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+    --nx-font-body: "Manrope", system-ui, sans-serif;
+    --nx-font-mono: "JetBrains Mono", ui-monospace, monospace;
+  }
+
+  .dark {
+    --nx-bg: #100D1D;
+    --nx-surface: #1A122E;
+    --nx-surface-alt: #2C1747;
+    --nx-border: rgba(157, 140, 255, 0.18);
+    --nx-text: #F5F2FF;
+    --nx-text-muted: #B6A9D9;
+    --nx-primary: #F34BCB;
+    --nx-primary-hover: #E035B6;
+    --nx-secondary: #9D8CFF;
+  }
+
+  html {
+    font-family: var(--nx-font-body);
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--nx-font-display);
+  }
+
+  .font-mono, .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(157, 140, 255, 0.25);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(243, 75, 203, 0.45);
+}

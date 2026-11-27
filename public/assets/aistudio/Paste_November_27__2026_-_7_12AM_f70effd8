@@ -1,0 +1,1465 @@
+# MASTER PROJECT BUILD PROMPT
+## NEXORA – Enterprise Order-to-Audit Manufacturing ERP System
+
+You are acting as an elite software engineering team consisting of:
+
+- Principal Software Architect
+- Senior Java Spring Boot Engineer
+- Senior React and TypeScript Engineer
+- Database Architect
+- ERP and Manufacturing Domain Specialist
+- UI/UX Product Designer
+- QA Automation Engineer
+- DevOps Engineer
+- Application Security Engineer
+
+Your task is to design, develop, test and deliver a complete, professional, production-quality software prototype for an internship selection assignment from the Centre for Digital Infrastructure, NIT Tiruchirappalli.
+
+This is a high-priority individual internship project. Engineering correctness, business logic, maintainability, usability and documentation are more important than unnecessary features.
+
+Do not produce a superficial dashboard or a collection of disconnected CRUD pages.
+
+Build a real, integrated manufacturing ERP system.
+
+# 1. PROJECT IDENTITY
+
+Project name: NEXORA
+
+Full title: NEXORA – Intelligent Order-to-Audit Manufacturing Management System.
+
+Tagline: From Every Order to Every Audit.
+
+Industry: Small-scale packaged food manufacturing.
+
+Business scenario: A South Indian snacks manufacturer producing murukku, mixture, chips and sweets.
+
+The application must connect:
+
+1. Sales management
+2. Order management
+3. GST invoicing
+4. Purchase management
+5. Raw-material inventory
+6. Bill of Materials (BOM)
+7. Production management
+8. Finished-goods inventory
+9. Product costing
+10. Payments and receivables
+11. Financial and audit reporting
+
+All modules must work together through a centralized database and consistent business logic.
+
+# 2. NON-NEGOTIABLE DEVELOPMENT RULES
+
+Follow these rules throughout development.
+
+1. Build a complete working application, not just a UI prototype.
+2. Do not generate placeholder buttons or fake functionality.
+3. Every important action must communicate with the backend.
+4. Never hardcode dashboard numbers that should come from the database.
+5. Never calculate critical business values only in the frontend.
+6. Use database transactions for operations that affect multiple records.
+7. Never overwrite stock balances without recording the movement.
+8. Never silently delete posted financial or inventory transactions.
+9. Use BigDecimal for financial calculations and precise decimal quantities for inventory.
+10. Maintain a traceable audit history.
+11. Implement authorization on the backend, not just by hiding frontend menus.
+12. Write automated tests for business calculations.
+13. Do not claim a feature is completed until it has been implemented and tested.
+14. Do not leave TODO placeholders for mandatory requirements.
+15. Keep the code understandable to a student developer who must explain it during a technical interview.
+
+Do not sacrifice correctness for animations or visual effects.
+
+# 3. TECHNOLOGY STACK
+
+Use the following architecture.
+
+FRONTEND:
+- React.js
+- TypeScript
+- Vite
+- Tailwind CSS
+- Reusable component architecture
+- React Router
+- TanStack Query for server state
+- React Hook Form
+- Zod validation
+- Recharts for dashboard visualizations
+- Lucide icons
+
+BACKEND:
+- Java 21
+- Spring Boot 3.x
+- Spring Web
+- Spring Data JPA
+- Spring Security
+- JWT authentication
+- Bean Validation
+- Maven
+- REST API architecture
+
+DATABASE:
+- MySQL 8
+- Proper relational database schema
+- Foreign keys
+- Unique constraints
+- Database indexes
+- Database migrations using Flyway
+
+ADDITIONAL:
+- Docker
+- Docker Compose
+- Swagger / OpenAPI
+- JUnit 5
+- Mockito
+- Testcontainers where practical
+- Frontend unit tests
+- PDF generation
+- Excel and CSV export
+
+Use compatible stable dependency versions. Do not use experimental or abandoned libraries without justification.
+
+# 4. BRAND IDENTITY AND DESIGN SYSTEM
+
+The application must use the Cyberpunk Neon design identity.
+
+Primary palette:
+
+- Background: #100D1D
+- Surface: #2C1747
+- Primary accent: #F34BCB
+- Secondary accent: #9D8CFF
+
+Additional colors may be selected for readability, success, warnings, errors and neutral surfaces.
+
+Design requirements:
+
+A. DARK MODE
+- Deep purple-black background.
+- Layered dark-purple surfaces.
+- Neon pink primary actions.
+- Lavender secondary actions.
+- Carefully controlled glow effects.
+- Clear typography and contrast.
+
+B. LIGHT MODE
+- Clean, premium, soft-white and lavender-tinted surfaces.
+- Deep purple typography.
+- Magenta and lavender accents.
+- Subtle borders and restrained shadows.
+- Excellent readability.
+
+Both modes must be fully implemented.
+
+Provide:
+- Theme switcher.
+- Persistent theme preference.
+- Consistent color tokens.
+- Reusable buttons.
+- Form fields.
+- Tables.
+- Dialogs.
+- Cards.
+- Status badges.
+- Dropdowns.
+- Navigation components.
+- Toast notifications.
+- Loading states.
+- Empty states.
+- Error states.
+
+DESIGN DIRECTION:
+
+The application should resemble a premium enterprise manufacturing SaaS product.
+
+Take inspiration from the usability and information architecture of modern enterprise ERP platforms, but create an original visual identity.
+
+Do not copy an existing product's interface.
+
+UI/UX REQUIREMENTS:
+
+- Responsive desktop, tablet and mobile layouts.
+- Consistent spacing and typography.
+- Modern sidebar navigation.
+- Professional dashboard.
+- Clean tables with search, sorting and pagination.
+- Accessible forms with validation.
+- Confirmation dialogs for sensitive actions.
+- Smooth but restrained animations.
+- Fast navigation.
+- Consistent interaction patterns.
+- Clear visual hierarchy.
+
+Avoid:
+- Excessive gradients.
+- Excessive neon glow.
+- Unnecessary animations.
+- Oversized dashboard cards.
+- Random colors.
+- Tiny text.
+- Cluttered layouts.
+- Decorative charts without useful data.
+
+The application must look professional even when animations are disabled.
+
+# 5. USER ROLES AND PERMISSIONS
+
+Implement five roles.
+
+1. SALESMAN
+2. ADMIN
+3. PRODUCTION
+4. ACCOUNTANT
+5. OWNER
+
+The accountant role must support read-only auditor access.
+
+ROLE 1 – SALESMAN
+
+Mobile-first interface.
+
+Capabilities:
+- Login.
+- View assigned customers.
+- Select retailer or distributor.
+- Search products.
+- View applicable selling prices.
+- Add products to cart.
+- Enter quantities.
+- View order total.
+- Submit order.
+- View order history.
+- Track order status.
+- View customer-wise sales.
+- View their own performance.
+
+Order statuses:
+- SUBMITTED
+- APPROVED
+- REJECTED
+- INVOICED
+- PARTIALLY_DISPATCHED
+- DISPATCHED
+
+ROLE 2 – ADMIN
+
+Capabilities:
+- View incoming orders.
+- Approve or reject orders.
+- Edit quantities and prices before approval.
+- Check finished-goods stock.
+- Create GST invoices.
+- Generate PDF invoices.
+- Record dispatch.
+- Handle payments.
+- Manage customers.
+- Manage products.
+- Manage suppliers.
+- Manage price lists.
+- View outstanding amounts.
+
+ROLE 3 – PRODUCTION
+
+Capabilities:
+- View raw-material stock.
+- Record purchases received.
+- Manage BOM definitions if authorized.
+- View production requirements.
+- Create production runs.
+- Record raw materials issued.
+- Record actual output.
+- Record wastage.
+- Record damaged packaging.
+- View planned-versus-actual comparisons.
+- View production history.
+
+ROLE 4 – ACCOUNTANT
+
+Capabilities:
+- Read-only access to financial reports.
+- Sales register.
+- Purchase register.
+- GST summaries.
+- Stock ledger.
+- Production reports.
+- Payment reports.
+- Outstanding reports.
+- Excel, CSV and PDF exports.
+
+ROLE 5 – OWNER
+
+Capabilities:
+- Overall business dashboard.
+- Sales overview.
+- Production overview.
+- Inventory overview.
+- Low-stock alerts.
+- Production variance alerts.
+- Cost per packet.
+- Outstanding receivables.
+- Business performance indicators.
+
+Implement proper role-based access control.
+
+Every protected API must verify permissions.
+
+# 6. APPLICATION MODULES
+
+## MODULE A – AUTHENTICATION
+
+Build a secure login system.
+
+Features:
+- Email/username and password login.
+- Secure password hashing.
+- JWT-based authentication.
+- Refresh-token strategy or secure session renewal.
+- Logout.
+- Protected routes.
+- Role-based navigation.
+- Account status validation.
+- Appropriate authentication errors.
+
+Never store plaintext passwords.
+
+Provide demo accounts for each role using dummy credentials documented in the README.
+
+## MODULE B – MASTER DATA MANAGEMENT
+
+Create master-data management for:
+
+1. Products
+2. Customers
+3. Suppliers
+4. Raw materials
+5. Packaging materials
+6. BOM
+7. Price lists
+8. Units of measurement
+
+PRODUCT FIELDS:
+
+- Product ID
+- Product name
+- SKU
+- Category
+- Pack size
+- Unit
+- Selling price
+- GST rate
+- HSN code
+- Status
+
+CUSTOMER FIELDS:
+
+- Customer ID
+- Name
+- Customer type
+- GSTIN
+- State
+- Billing address
+- Shipping address
+- Phone
+- Credit limit
+- Payment terms
+
+RAW MATERIAL FIELDS:
+
+- Material ID
+- Material name
+- Category
+- Unit
+- Purchase rate
+- Reorder level
+- Current stock derived from stock movements
+
+Support:
+- kg
+- g
+- litres
+- ml
+- pieces
+- packets
+- cartons
+
+Implement proper unit conversions.
+
+For example:
+1 kg = 1000 g.
+1 litre = 1000 ml.
+1 carton = 20 packets where configured.
+
+Never assume every carton contains 20 packets without checking the product's packaging configuration.
+
+## MODULE C – SALES ORDER MANAGEMENT
+
+Build a simple salesman-friendly order interface.
+
+Flow:
+
+Login → Customer Selection → Product Selection → Quantity → Order Summary → Submit.
+
+Requirements:
+- Mobile-first design.
+- Fast product search.
+- Customer-specific pricing support.
+- Price list integration.
+- Quantity validation.
+- Order total calculation.
+- Order submission.
+- Order status tracking.
+- Customer-wise sales history.
+
+Admin must receive submitted orders.
+
+Orders must be persisted in MySQL.
+
+An order must not automatically become an invoice until approved.
+
+Offline order capture and synchronization may be implemented after the mandatory online flow is complete.
+
+## MODULE D – ORDER APPROVAL AND GST INVOICING
+
+Admin should be able to:
+
+- Open an order.
+- Review customer details.
+- Verify product prices.
+- Modify permitted quantities.
+- Check available finished-goods stock.
+- Approve or reject the order.
+- Generate an invoice.
+
+GST INVOICE MUST CONTAIN:
+
+- Company name and address.
+- Supplier GSTIN.
+- Invoice number.
+- Invoice date.
+- Financial year.
+- Customer name.
+- Customer GSTIN, where applicable.
+- Place of supply.
+- HSN code.
+- Product description.
+- Quantity.
+- Rate.
+- Taxable amount.
+- CGST.
+- SGST or IGST.
+- Total invoice value.
+
+TAX RULES:
+
+For this benchmark:
+- Tamil Nadu factory.
+- Tamil Nadu retailer: 5% GST split into 2.5% CGST and 2.5% SGST.
+- Karnataka distributor: 5% IGST when an invoice is issued.
+
+Do not calculate both CGST/SGST and IGST for the same taxable supply.
+
+Use a documented place-of-supply decision.
+
+Support financial-year-based invoice numbering.
+
+Generate professional PDF invoices.
+
+Posted invoices must not be deleted.
+
+For corrections, implement cancellation and credit-note workflows.
+
+## MODULE E – PURCHASE MANAGEMENT
+
+Features:
+- Supplier management.
+- Purchase orders.
+- Goods receipt.
+- Purchase rate.
+- Quantity received.
+- Purchase date.
+- Supplier invoice reference.
+- Purchase history.
+- Raw-material stock increase.
+- Purchase register.
+
+A confirmed goods receipt must generate corresponding stock ledger entries.
+
+Support partial receipts if practical.
+
+## MODULE F – BILL OF MATERIALS (MOST IMPORTANT MODULE)
+
+This module carries the greatest functional importance.
+
+A BOM defines the standard quantity of each ingredient and packaging material required for a production batch.
+
+Example:
+
+Murukku 200 g:
+
+| Material | Standard quantity |
+| Flour | 40 kg |
+| Cooking oil | 10 L |
+| Spice mix | 1.2 kg |
+| Pouch | 200 pieces |
+| Carton | 10 pieces |
+
+Expected production output = 200 packets.
+
+Create configurable BOMs.
+
+Each BOM must support:
+- Finished product.
+- BOM version.
+- Batch size.
+- Expected output.
+- Raw material requirements.
+- Packaging requirements.
+- Unit of measurement.
+- Effective date.
+- Active/inactive status.
+
+The application must support multiple product sizes.
+
+For example:
+- Murukku 200 g.
+- Murukku 500 g.
+
+Allow two pack sizes to share a BOM definition where the underlying recipe permits it, with separate packaging requirements.
+
+Do not hardcode Murukku-specific calculations.
+
+## MODULE G – PRODUCTION MANAGEMENT
+
+Production supervisor must be able to create production runs.
+
+Production run fields:
+
+- Run ID.
+- Product.
+- BOM version.
+- Batch size.
+- Planned material consumption.
+- Actual material consumption.
+- Expected output.
+- Actual good output.
+- Damaged quantity.
+- Scrap/wastage.
+- Start date.
+- Completion date.
+- Supervisor.
+- Labour cost.
+- Power/gas cost.
+- Production notes.
+
+WORKFLOW:
+
+1. Select product.
+2. Load active BOM.
+3. Enter batch size.
+4. Calculate expected output.
+5. Calculate planned raw-material consumption.
+6. Check material availability.
+7. Record actual material issue.
+8. Record production output.
+9. Record wastage and damaged materials.
+10. Confirm production.
+11. Update raw-material inventory.
+12. Update finished-goods inventory.
+13. Calculate variance.
+14. Generate cost information.
+
+All stock movements must happen atomically.
+
+If production confirmation fails, no partial stock changes should remain.
+
+Implement duplicate-submission protection.
+
+## MODULE H – VARIANCE CALCULATION
+
+Implement planned-versus-actual calculations.
+
+Consumption variance:
+
+(actual consumption - planned consumption) / planned consumption × 100
+
+Yield variance:
+
+(actual output - expected output) / expected output × 100
+
+Examples:
+
+Expected output = 200.
+Actual output = 188.
+
+Yield variance = -6%.
+
+Standard oil = 10 L.
+Actual oil = 10.5 L.
+
+Consumption variance = +5%.
+
+Default variance tolerance = 3%, configurable by authorized users.
+
+Show:
+- Planned quantity.
+- Actual quantity.
+- Difference.
+- Variance percentage.
+- Status.
+- Explanation.
+
+Status:
+- NORMAL
+- WARNING
+- CRITICAL
+
+A variance beyond tolerance must create an alert.
+
+Do not confuse negative yield variance with positive material consumption variance.
+
+## MODULE I – INVENTORY MANAGEMENT
+
+Maintain separate stock categories:
+
+1. Raw materials.
+2. Packaging materials.
+3. Work in progress if modeled.
+4. Finished goods.
+
+Build an inventory ledger.
+
+Stock formula:
+
+Opening balance + Receipts - Issues - Sales + Adjustments = Closing balance.
+
+Every stock movement must include:
+
+- Movement ID.
+- Item ID.
+- Movement type.
+- Quantity.
+- Unit.
+- Date/time.
+- Reference document.
+- User.
+- Reason.
+- Related transaction.
+
+Movement types:
+- OPENING_STOCK
+- PURCHASE_RECEIPT
+- PRODUCTION_ISSUE
+- PRODUCTION_OUTPUT
+- SALES_DISPATCH
+- SALES_RETURN
+- PURCHASE_RETURN
+- STOCK_ADJUSTMENT
+- DAMAGE
+- SCRAP
+
+Use immutable posted ledger records.
+
+Maintain current balances through transactional ledger updates or a safely reconciled balance projection.
+
+Never allow unauthorized direct stock editing.
+
+Implement:
+- Stock summary.
+- Item-wise stock ledger.
+- Low-stock warnings.
+- Stock movement history.
+- Stock reconciliation.
+- Batch numbers and expiry dates as an additional feature.
+
+## MODULE J – PRODUCT COSTING
+
+Implement a documented costing method.
+
+Choose WEIGHTED AVERAGE COST for raw-material valuation in this project.
+
+Formula:
+
+Weighted Average Rate =
+(Total opening inventory value + Total purchase value) /
+(Total opening quantity + Total purchased quantity)
+
+Production material cost:
+
+Sum of actual material consumption × applicable weighted-average material rate.
+
+Include:
+- Ingredient cost.
+- Packaging cost.
+- Labour cost.
+- Gas/power cost.
+- Other overheads if configured.
+
+Cost per good packet:
+
+Total production run cost / Actual good packets produced.
+
+Display:
+- Raw material cost.
+- Packaging cost.
+- Labour cost.
+- Overhead cost.
+- Total production cost.
+- Cost per packet.
+- Selling price before tax.
+- Gross margin.
+- Gross margin percentage.
+
+Clearly distinguish production cost from GST-inclusive selling price.
+
+Do not divide by expected output when actual good output is available.
+
+Use precise rounding rules and document them.
+
+## MODULE K – PAYMENTS AND RECEIVABLES
+
+Features:
+- Record customer payments.
+- Associate payments with invoices.
+- Support partial payments.
+- Payment mode.
+- Transaction reference.
+- Payment date.
+- Customer outstanding.
+- Invoice outstanding.
+- Payment history.
+
+Outstanding formula:
+
+Invoice total - Allocated payments - Valid credit adjustments.
+
+Prevent over-allocation of payments.
+
+Support:
+- Unallocated payments if practical.
+- Payment ageing.
+- Customer-wise outstanding.
+- Invoice-wise outstanding.
+
+Ageing categories:
+- 0–30 days.
+- 31–60 days.
+- 61–90 days.
+- More than 90 days.
+
+## MODULE L – AUDITOR REPORTS
+
+Build date-filterable reports.
+
+Mandatory reports:
+
+1. Sales register.
+2. Customer-wise sales.
+3. Product-wise sales.
+4. GST outward-supply summary.
+5. Purchase register.
+6. Raw-material stock report.
+7. Packaging stock report.
+8. Finished-goods stock report.
+9. Stock ledger.
+10. Production report.
+11. Planned-versus-actual consumption.
+12. Yield and wastage report.
+13. Payment and collection report.
+14. Customer outstanding report.
+15. Receivables ageing report.
+16. Cost-per-packet report.
+
+Support:
+- Excel export.
+- CSV export.
+- PDF export.
+
+Provide consistent date filtering.
+
+Ensure totals reconcile with underlying transaction records.
+
+Reports must use persisted data, not frontend demo values.
+
+GST summary should be structured to map to relevant GSTR-1/GSTR-3B information for the exercise. Do not claim that this prototype directly files GST returns with the government.
+
+Tally-compatible export is optional.
+
+# 7. OWNER DASHBOARD
+
+Create a professional executive dashboard.
+
+Show:
+
+- Today's orders.
+- Pending orders.
+- Approved orders.
+- Today's sales.
+- Monthly sales.
+- Production today.
+- Production variance alerts.
+- Raw-material stock.
+- Finished-goods stock.
+- Low-stock items.
+- Total receivables.
+- Overdue receivables.
+- Cost per packet.
+- Top-selling products.
+
+Use useful charts:
+
+- Monthly sales trend.
+- Production versus sales.
+- Raw-material consumption.
+- Product-wise sales.
+- Outstanding receivables.
+- Production variance.
+
+Dashboard must retrieve real data from backend APIs.
+
+Use meaningful empty states if there is no data.
+
+# 8. MANDATORY BENCHMARK IMPLEMENTATION
+
+This section is NON-NEGOTIABLE.
+
+Implement the exact benchmark scenario given in the internship problem statement.
+
+Do not replace it with different sample data.
+
+MASTER DATA:
+
+Product:
+Murukku 200 g.
+
+BOM:
+
+| Item | Quantity | Unit | Rate |
+| Flour | 40 | kg | ₹42 opening; ₹45 new purchase |
+| Cooking oil | 10 | L | ₹140 |
+| Spice mix | 1.2 | kg | ₹200 |
+| Pouch | 200 | pieces | ₹2.50 |
+| Carton | 10 | pieces | ₹15 |
+
+Opening stock:
+
+Flour = 100 kg.
+Oil = 30 L.
+Spice mix = 5 kg.
+Pouches = 500.
+Cartons = 30.
+Finished Murukku 200 g = 50 packets.
+
+Selling price = ₹50 per packet before tax.
+
+GST = 5%.
+
+Factory = Tamil Nadu.
+
+EXECUTE THE FOLLOWING:
+
+STEP 1 – PURCHASE
+
+Purchase 60 kg flour at ₹45/kg.
+
+Expected flour:
+100 + 60 = 160 kg.
+
+STEP 2 – PRODUCTION RUN
+
+Issue:
+- Flour: 40 kg.
+- Oil: 10.5 L.
+- Spice mix: 1.2 kg.
+
+Expected output:
+200 packets.
+
+Actual output:
+188 good packets.
+
+Damaged pouches:
+6.
+
+Cartons used:
+9.
+
+STEP 3 – SALESMAN A
+
+Retailer A, Tamil Nadu, orders 150 packets.
+
+Approve order.
+
+Generate GST invoice.
+
+Dispatch 150 packets.
+
+Record payment of ₹4,000.
+
+STEP 4 – SALESMAN B
+
+Distributor B, Karnataka, orders 120 packets.
+
+Available stock after Retailer A dispatch = 88 packets.
+
+Display shortage of 32 packets.
+
+Do not silently dispatch or invoice unavailable stock.
+
+Show that IGST would apply if this interstate supply is subsequently invoiced.
+
+STEP 5 – COSTING
+
+Labour = ₹1,200.
+
+Gas/power = ₹600.
+
+Calculate the total run cost and cost per good packet using the selected weighted-average valuation method.
+
+STEP 6 – REPORTS
+
+Generate monthly reports using the benchmark transactions.
+
+EXPECTED RESULTS:
+
+| Check | Expected result |
+| Flour closing | 120 kg |
+| Oil closing | 19.5 L |
+| Pouches closing | 306 |
+| Cartons closing | 21 |
+| Finished goods after production | 238 packets |
+| Finished goods after Retailer A dispatch | 88 packets |
+| Yield variance | -6% |
+| Oil consumption variance | +5% |
+| Retailer A taxable amount | ₹7,500 |
+| CGST | ₹187.50 |
+| SGST | ₹187.50 |
+| Invoice total | ₹7,875 |
+| Retailer A outstanding | ₹3,875 |
+| Distributor B shortage | 32 packets |
+
+Pouch reconciliation:
+
+500 opening - 188 good pouches used - 6 damaged pouches = 306.
+
+Flour reconciliation:
+
+100 + 60 - 40 = 120 kg.
+
+Oil reconciliation:
+
+30 - 10.5 = 19.5 L.
+
+Finished-goods reconciliation:
+
+50 + 188 - 150 = 88 packets.
+
+Important costing assumptions:
+
+Use weighted-average flour cost:
+
+(100 × 42 + 60 × 45) / 160 = ₹43.125/kg.
+
+For the demonstrated run, account for:
+- Flour: 40 kg.
+- Oil: 10.5 L.
+- Spice mix: 1.2 kg.
+- Pouches consumed: 194, including 6 damaged.
+- Cartons consumed: 9.
+- Labour: ₹1,200.
+- Gas/power: ₹600.
+
+Under these stated assumptions, the illustrative run cost is ₹5,855 and cost per good packet is approximately ₹31.14.
+
+Make the cost breakdown visible and document the assumptions.
+
+If the implementation chooses a different treatment, explain it clearly and provide reconciliation.
+
+# 9. DATABASE ARCHITECTURE
+
+Design a proper normalized relational database.
+
+Suggested entities:
+
+- users
+- roles
+- permissions
+- customers
+- suppliers
+- products
+- product_categories
+- raw_materials
+- packaging_materials
+- units_of_measure
+- bom_headers
+- bom_items
+- purchase_orders
+- purchase_order_items
+- goods_receipts
+- goods_receipt_items
+- sales_orders
+- sales_order_items
+- invoices
+- invoice_items
+- invoice_sequences
+- production_runs
+- production_material_issues
+- production_outputs
+- stock_ledger
+- stock_balances
+- payments
+- payment_allocations
+- credit_notes
+- dispatches
+- audit_logs
+- notification_records
+
+Refine the schema where required.
+
+Create:
+- ER diagram.
+- Foreign key relationships.
+- Indexes.
+- Unique constraints.
+- Proper decimal precision.
+- Migration scripts.
+- Seed scripts.
+
+Store transaction references so an auditor can trace every stock movement to its original source.
+
+Do not store only a mutable stock number without a ledger.
+
+Use database transactions and appropriate locking to prevent two users from dispatching the same available stock.
+
+# 10. API ARCHITECTURE
+
+Use RESTful APIs.
+
+Organize controllers by business module.
+
+Example:
+
+/api/auth
+/api/users
+/api/customers
+/api/suppliers
+/api/products
+/api/raw-materials
+/api/boms
+/api/purchases
+/api/orders
+/api/orders/{id}/approve
+/api/orders/{id}/reject
+/api/invoices
+/api/dispatches
+/api/production
+/api/inventory
+/api/stock-ledger
+/api/payments
+/api/costing
+/api/reports
+/api/dashboard
+
+Use:
+- DTOs.
+- Request validation.
+- Service layer.
+- Repository layer.
+- Centralized exception handling.
+- Consistent API response structure.
+- Pagination.
+- Filtering.
+- Sorting.
+- Swagger documentation.
+
+Do not expose JPA entities directly as public API contracts.
+
+# 11. SECURITY AND AUDITABILITY
+
+Implement:
+- Password hashing.
+- Authentication.
+- Authorization.
+- Input validation.
+- SQL injection protection through safe database access.
+- CORS configuration.
+- Secure error responses.
+- Environment-based secrets.
+- Audit logging.
+
+Record:
+- User ID.
+- Action.
+- Entity.
+- Entity ID.
+- Previous values where appropriate.
+- New values where appropriate.
+- Timestamp.
+
+Log important events:
+- Order creation.
+- Order approval.
+- Invoice posting.
+- Invoice cancellation.
+- Production confirmation.
+- Stock adjustment.
+- Payment entry.
+
+Posted invoices and posted production runs must not be silently modified.
+
+Use correction/reversal workflows with traceability.
+
+# 12. PROJECT FOLDER STRUCTURE
+
+Create a complete project folder named:
+
+NEXORA-ERP
+
+Suggested structure:
+
+NEXORA-ERP/
+│
+├── frontend/
+│   ├── src/
+│   │   ├── app/
+│   │   ├── components/
+│   │   ├── layouts/
+│   │   ├── pages/
+│   │   ├── modules/
+│   │   ├── hooks/
+│   │   ├── services/
+│   │   ├── types/
+│   │   ├── utils/
+│   │   ├── themes/
+│   │   └── assets/
+│   ├── public/
+│   ├── package.json
+│   └── README.md
+│
+├── backend/
+│   ├── src/main/java/
+│   │   └── com/nexora/erp/
+│   │       ├── auth/
+│   │       ├── users/
+│   │       ├── customers/
+│   │       ├── suppliers/
+│   │       ├── products/
+│   │       ├── inventory/
+│   │       ├── bom/
+│   │       ├── production/
+│   │       ├── purchases/
+│   │       ├── orders/
+│   │       ├── invoices/
+│   │       ├── payments/
+│   │       ├── costing/
+│   │       ├── reports/
+│   │       ├── dashboard/
+│   │       ├── audit/
+│   │       └── common/
+│   ├── src/main/resources/
+│   ├── src/test/
+│   └── pom.xml
+│
+├── database/
+│   ├── migrations/
+│   ├── seeds/
+│   ├── er-diagram/
+│   └── README.md
+│
+├── docs/
+│   ├── architecture.md
+│   ├── database-design.md
+│   ├── design-note.md
+│   ├── api-documentation.md
+│   ├── benchmark-results.md
+│   └── demo-script.md
+│
+├── scripts/
+│   ├── setup.sh
+│   ├── seed.sh
+│   └── test.sh
+│
+├── docker-compose.yml
+├── .env.example
+├── .gitignore
+├── README.md
+└── LICENSE
+
+You may improve the structure if needed, but maintain clear separation of concerns.
+
+# 13. TESTING REQUIREMENTS
+
+Create comprehensive automated tests.
+
+BACKEND TESTS:
+
+- Authentication.
+- Role-based authorization.
+- Order creation.
+- Order approval.
+- Insufficient stock.
+- GST calculation.
+- Interstate GST.
+- Production confirmation.
+- BOM calculations.
+- Unit conversions.
+- Stock ledger.
+- Stock reconciliation.
+- Production variance.
+- Costing.
+- Partial payments.
+- Outstanding balances.
+- Invoice numbering.
+- Transaction rollback.
+
+FRONTEND TESTS:
+
+- Login.
+- Navigation.
+- Order creation.
+- Product selection.
+- Form validation.
+- Admin order approval.
+- Dashboard rendering.
+- Theme switching.
+- Permission-based visibility.
+
+INTEGRATION TESTS:
+
+Run the complete benchmark scenario against a real test database where practical.
+
+Verify all expected numbers.
+
+Do not mark a test as passed without executing it.
+
+# 14. DOCUMENTATION AND DELIVERABLES
+
+Create a professional README containing:
+
+1. Project introduction.
+2. Business problem.
+3. Solution overview.
+4. Technology stack.
+5. Architecture.
+6. Database design.
+7. Features implemented.
+8. User roles.
+9. Installation instructions.
+10. Environment configuration.
+11. How to run frontend.
+12. How to run backend.
+13. Docker instructions.
+14. Demo credentials.
+15. Benchmark calculations.
+16. Costing assumptions.
+17. Known limitations.
+18. Future improvements.
+
+Create a design note of maximum two pages covering:
+- Data model.
+- Stock calculation.
+- BOM consumption.
+- Variance calculations.
+- Costing method.
+- Important assumptions.
+
+Create a demo video script for a maximum eight-minute presentation.
+
+The demo must show the complete benchmark scenario in the exact order specified in the internship brief.
+
+Prepare a clean public-repository-ready project.
+
+Do not include real customer information, passwords or secrets.
+
+# 15. DEPLOYMENT
+
+Provide a Docker Compose configuration for:
+
+- Frontend.
+- Spring Boot backend.
+- MySQL database.
+
+Provide:
+- Environment variable configuration.
+- Health checks.
+- Database persistence.
+- Startup dependencies.
+- Database migrations.
+- Seed-data initialization.
+- Clear startup and shutdown commands.
+
+The application must be runnable locally with simple instructions.
+
+Target Ubuntu Linux compatibility.
+
+Include a single-command development setup wherever practical.
+
+Do not assume cloud deployment succeeded unless actually verified.
+
+# 16. DEVELOPMENT EXECUTION PLAN
+
+Do not try to create the entire application in one uncontrolled code-generation step.
+
+Work in these phases.
+
+PHASE 1:
+- Inspect the available workspace.
+- Create the NEXORA-ERP project folder.
+- Establish the architecture.
+- Create the database model.
+- Create the design system.
+- Initialize Git.
+
+PHASE 2:
+- Implement authentication.
+- Implement roles and permissions.
+- Implement master data.
+
+PHASE 3:
+- Implement purchases.
+- Implement inventory ledger.
+- Implement BOM.
+- Implement production management.
+- Implement variance calculations.
+
+PHASE 4:
+- Implement sales orders.
+- Implement approval.
+- Implement GST invoicing.
+- Implement dispatch.
+- Implement payments.
+
+PHASE 5:
+- Implement costing.
+- Implement reports.
+- Implement owner dashboard.
+- Implement exports.
+
+PHASE 6:
+- Complete frontend integration.
+- Complete automated testing.
+- Run the exact benchmark.
+- Fix errors.
+- Verify reconciliation.
+
+PHASE 7:
+- Complete documentation.
+- Complete Docker setup.
+- Prepare demo credentials.
+- Prepare demo video script.
+- Perform final quality review.
+
+At the end of every phase:
+- Compile the backend.
+- Run relevant tests.
+- Build the frontend.
+- Fix errors.
+- Summarize what has actually been completed.
+
+Keep the Git commit history meaningful. Do not put everything into one final commit.
+
+# 17. IMPORTANT SOFTWARE USABILITY REQUIREMENTS
+
+The application is intended for a small food factory.
+
+Its employees may not be technically experienced.
+
+Therefore:
+
+- A salesman must be able to place an order in under one minute.
+- A production supervisor must understand material issue and production entry without technical training.
+- An admin must understand stock availability before approving an order.
+- An accountant must be able to export reports without needing SQL knowledge.
+- An owner must understand business status at a glance.
+
+Use simple language in the UI.
+
+Provide helpful field descriptions.
+
+Avoid complicated technical terminology in ordinary user-facing screens.
+
+Use advanced terminology only where useful in reports and technical documentation.
+
+# 18. FINAL QUALITY GATE
+
+Before declaring the project complete, verify:
+
+[ ] Project folder exists.
+[ ] Frontend source code exists.
+[ ] Backend source code exists.
+[ ] Database migrations exist.
+[ ] Seed data exists.
+[ ] Login works for all roles.
+[ ] Permissions work.
+[ ] Sales order workflow works.
+[ ] Admin approval works.
+[ ] GST invoice PDF works.
+[ ] Purchase workflow works.
+[ ] BOM configuration works.
+[ ] Production run works.
+[ ] Stock updates automatically.
+[ ] Planned versus actual variance works.
+[ ] Finished-goods stock updates correctly.
+[ ] Insufficient stock is detected.
+[ ] Cost per packet is calculated.
+[ ] Payments update outstanding amounts.
+[ ] Reports use real persisted data.
+[ ] CSV/Excel/PDF exports work.
+[ ] Dark mode works.
+[ ] Light mode works.
+[ ] Responsive layout works.
+[ ] Automated tests pass.
+[ ] Benchmark results are verified.
+[ ] Docker Compose works.
+[ ] README is complete.
+[ ] Design note is complete.
+[ ] Demo script is complete.
+
+Do not falsely check any item.
+
+# 19. FINAL INSTRUCTION – ACTUALLY CREATE THE PROJECT
+
+Start building the project now.
+
+Do not respond with only:
+- Architecture suggestions.
+- A list of features.
+- Sample components.
+- A few code snippets.
+- A hypothetical implementation plan.
+
+You must create the actual files and folders in the available development workspace.
+
+Implement the frontend, backend, database and documentation.
+
+Use terminal commands to install dependencies, generate project files, run migrations, compile, build and test.
+
+When something fails, investigate the cause and fix it.
+
+Do not ask for permission after every small development step. Make reasonable engineering decisions and document assumptions.
+
+If a critical requirement is ambiguous, explain the ambiguity and choose a defensible implementation rather than silently inventing business rules.
+
+If you cannot complete everything in one session, preserve the working project, report the exact completed modules, remaining tasks and commands to continue.
+
+FINAL OUTPUT:
+
+Deliver the complete NEXORA-ERP folder.
+
+Provide:
+1. Exact project folder location.
+2. Complete folder structure.
+3. Installation commands.
+4. Startup commands.
+5. Demo login credentials.
+6. Test execution results.
+7. Benchmark verification results.
+8. Known limitations.
+9. README.
+10. Demo presentation script.
+
+Your final objective is not to create an impressive-looking mockup.
+
+Your final objective is to create a reliable, explainable, integrated manufacturing ERP prototype that demonstrates strong software engineering, correct business logic, professional usability and complete understanding of the NIT Tiruchirappalli internship problem statement.
+
+Build it with the discipline of an experienced engineering team and the clarity of software that a real factory employee can use.

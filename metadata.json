@@ -1,0 +1,6 @@
+{
+  "name": "NEXORA — Order-to-Audit Manufacturing ERP",
+  "description": "End-to-end order-to-audit manufacturing ERP for packaged food factories linking field sales, GST billing, BOM production, variance, weighted-average costing, and auditor reports.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
